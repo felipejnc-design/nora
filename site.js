@@ -74,3 +74,79 @@
   window.addEventListener('resize', atualizar);
   atualizar();
 })();
+
+// Pedido: confere peça, quantidade e data, e abre o WhatsApp com tudo escrito. Nada é guardado.
+(function () {
+  var form = document.querySelector('.pedido-form');
+  if (!form) return;
+  function campo(nome) { return document.getElementById('pedido-' + nome); }
+  function valor(nome) { return campo(nome).value.trim(); }
+  function hoje() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function avisar(nome, texto) {
+    document.getElementById('erro-' + nome).textContent = texto;
+    if (texto) campo(nome).setAttribute('aria-invalid', 'true');
+    else campo(nome).removeAttribute('aria-invalid');
+    return !texto;
+  }
+  var regras = {
+    peca: function () { return valor('peca') ? '' : 'Escolha a peça.'; },
+    quantidade: function () { return /^[1-9][0-9]*$/.test(valor('quantidade')) ? '' : 'Diga quantas peças, a partir de 1.'; },
+    outra: function () { return valor('peca') !== 'outra' || valor('outra') ? '' : 'Diga qual é a peça.'; },
+    data: function () {
+      if (!valor('data')) return 'Falta a data. Diga para quando você precisa.';
+      return valor('data') < hoje() ? 'Essa data já passou. Escolha outra.' : '';
+    }
+  };
+  form.noValidate = true;
+  // Quem toca num cartão já encontra a ocasião ou a ideia preenchida. Ideia escrita pela pessoa não é trocada.
+  var sugerida = '';
+  function preencher(busca) {
+    var vindo = new URLSearchParams(busca);
+    if (vindo.get('ocasiao')) campo('ocasiao').value = vindo.get('ocasiao');
+    if (vindo.get('ideia') && (!valor('ideia') || valor('ideia') === sugerida)) {
+      sugerida = vindo.get('ideia').slice(0, 600);
+      campo('ideia').value = sugerida;
+    }
+  }
+  preencher(location.search);
+  // Nesta página o cartão não recarrega, para não apagar o que já foi escrito.
+  [].forEach.call(document.querySelectorAll('.cartao'), function (cartao) {
+    cartao.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      preencher(cartao.search);
+      var pedido = document.getElementById('pedido');
+      pedido.scrollIntoView();
+      pedido.focus({ preventScroll: true });
+    });
+  });
+  campo('data').min = hoje();
+  campo('peca').addEventListener('change', function () {
+    document.getElementById('campo-outra').hidden = valor('peca') !== 'outra';
+  });
+  Object.keys(regras).forEach(function (nome) {
+    campo(nome).addEventListener('input', function () { avisar(nome, ''); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var falta = Object.keys(regras).filter(function (nome) { return !avisar(nome, regras[nome]()); });
+    if (falta.length) { campo(falta[0]).focus(); return; }
+    var linhas = [
+      'Olá, NŌRA! Quero fazer um pedido.',
+      '',
+      'Peça: ' + (valor('peca') === 'outra' ? valor('outra') : valor('peca')),
+      'Quantidade: ' + valor('quantidade'),
+      valor('ocasiao') && 'Ocasião: ' + valor('ocasiao'),
+      'Data: ' + valor('data').split('-').reverse().join('/'),
+      valor('ideia') && 'Ideia: ' + valor('ideia')
+    ].filter(function (linha, i) { return i === 1 || linha; });
+    var endereco = form.action + '?text=' + encodeURIComponent(linhas.join('\n'));
+    var aba = window.open(endereco, '_blank');
+    if (aba) aba.opener = null;
+    else window.location.href = endereco;
+    form.querySelector('[role="status"]').textContent = 'Seu pedido está escrito no WhatsApp. Falta só tocar em enviar por lá.';
+  });
+})();

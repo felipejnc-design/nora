@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Como encomendar | NŌRA Porcelanas</title>
-<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Como nasce uma porcelana sob medida da NŌRA: da sua ideia à peça pintada à mão.">
 <link rel="preload" href="fontes/grift-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NŌRA Porcelanas">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como encomendar | NŌRA Porcelanas">
+<meta property="og:description" content="Como nasce uma porcelana sob medida da NŌRA: da sua ideia à peça pintada à mão.">
+<meta property="og:url" content="https://felipejnc-design.github.io/nora/sob-medida.html">
+<meta property="og:image" content="https://felipejnc-design.github.io/nora/imagens/compartilhar.jpg">
+<link rel="canonical" href="https://felipejnc-design.github.io/nora/sob-medida.html">
+<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -29,7 +38,7 @@
     <h1>Como nasce a sua peça.</h1>
     <p>Da sua ideia à porcelana pintada à mão, em quatro passos.</p>
     <div class="acoes">
-      <a class="botao botao-vinho" href="https://wa.me/5585997368521?text=Ol%C3%A1%2C%20NŌRA!%20Quero%20criar%20uma%20pe%C3%A7a%20sob%20medida." target="_blank" rel="noopener">Contar minha ideia no WhatsApp</a>
+      <a class="botao botao-vinho" href="#pedido">Fazer meu pedido</a>
     </div>
   </div>
   <div class="hero-prato">
@@ -80,22 +89,76 @@
   </div>
 </section>
 
+<section class="pedido" id="pedido" tabindex="-1">
+  <div class="pedido-texto">
+    <h2>Conte o seu pedido.</h2>
+    <p class="abre">Cinco respostas curtas. A mensagem já sai pronta para o WhatsApp, e a NŌRA volta com o orçamento.</p>
+  </div>
+  <form class="pedido-form" action="https://wa.me/5585997368521" target="_blank" rel="noopener">
+    <div class="campo">
+      <label for="pedido-peca">Qual peça?</label>
+      <select id="pedido-peca" required aria-describedby="erro-peca">
+        <option value="">Escolha</option>
+        <option>Pratos</option>
+        <option>Bandeja</option>
+        <option value="outra">Outra peça</option>
+      </select>
+      <p class="erro" id="erro-peca"></p>
+    </div>
+    <div class="campo">
+      <label for="pedido-quantidade">Quantas?</label>
+      <input id="pedido-quantidade" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="erro-quantidade">
+      <p class="erro" id="erro-quantidade"></p>
+    </div>
+    <div class="campo campo-largo" id="campo-outra" hidden>
+      <label for="pedido-outra">Que peça você imagina?</label>
+      <input id="pedido-outra" type="text" maxlength="80" autocomplete="off" aria-describedby="erro-outra">
+      <p class="erro" id="erro-outra"></p>
+    </div>
+    <div class="campo">
+      <label for="pedido-ocasiao">Qual a ocasião?</label>
+      <select id="pedido-ocasiao">
+        <option value="">Se houver</option>
+        <option>Casamento</option>
+        <option>Chá de bebê</option>
+        <option>Batizado</option>
+        <option>Primeira comunhão</option>
+        <option>Presente</option>
+        <option>Outra</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="pedido-data">Para quando?</label>
+      <input id="pedido-data" type="date" required aria-describedby="erro-data">
+      <p class="erro" id="erro-data"></p>
+    </div>
+    <div class="campo campo-largo">
+      <label for="pedido-ideia">Qual a sua ideia? <span>(se já tiver)</span></label>
+      <textarea id="pedido-ideia" name="text" rows="3" maxlength="600" placeholder="Um lugar, uma data, as iniciais, as cores..."></textarea>
+    </div>
+    <div class="campo-largo pedido-fim">
+      <button class="botao botao-vinho" type="submit">Enviar pelo WhatsApp</button>
+      <p class="pedido-nota" role="status">O site não guarda nada do que você escreve aqui.</p>
+    </div>
+  </form>
+</section>
+
 <section class="medida historias">
   <div class="historias-cabeca">
     <h2>Peças que já contaram histórias</h2>
-    <p class="abre">Escolha um caminho e a conversa já começa pelo assunto certo.</p>
+    <p class="abre">Escolha um caminho e o pedido já começa pelo assunto certo.</p>
   </div>
   <ul class="cartoes">
-    <li><a class="cartao" href="https://wa.me/5585997368521?text=Ol%C3%A1%2C%20NŌRA!%20Quero%20uma%20pe%C3%A7a%20sob%20medida%20para%20um%20casamento." target="_blank" rel="noopener">
+    <li><a class="cartao" href="?ocasiao=Casamento#pedido">
       <img src="imagens/pratos-casamento.webp" width="1050" height="1400" alt="Dois pratos azul-claros com a noiva e a igreja desenhadas em dourado" loading="lazy">
       <span>Casamentos</span></a></li>
-    <li><a class="cartao cartao-sem-foto" href="https://wa.me/5585997368521?text=Ol%C3%A1%2C%20NŌRA!%20Quero%20uma%20pe%C3%A7a%20para%20um%20ch%C3%A1%20de%20beb%C3%AA." target="_blank" rel="noopener">
+    <li><a class="cartao cartao-sem-foto" href="?ocasiao=Ch%C3%A1%20de%20beb%C3%AA#pedido">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" stroke-width="3"/><circle cx="100" cy="100" r="88" stroke-width=".8"/><circle cx="100" cy="100" r="70" stroke-width=".8"/></svg>
       <span>Chá de bebê</span></a></li>
-    <li><a class="cartao" href="https://wa.me/5585997368521?text=Ol%C3%A1%2C%20NŌRA!%20Quero%20uma%20pe%C3%A7a%20com%20mem%C3%B3rias%20e%20lugares." target="_blank" rel="noopener">
+    <li><a class="cartao" href="?ideia=Mem%C3%B3rias%20e%20lugares#pedido">
       <img src="imagens/bandeja-memorias.webp" width="1400" height="1400" alt="Bandeja de porcelana com monograma ao centro e desenhos dourados de lugares e símbolos" loading="lazy">
       <span>Memórias e lugares</span></a></li>
-    <li><a class="cartao" href="https://wa.me/5585997368521?text=Ol%C3%A1%2C%20NŌRA!%20Quero%20uma%20pe%C3%A7a%20com%20monograma." target="_blank" rel="noopener">
+    <li><a class="cartao" href="?ideia=Monograma#pedido">
       <img src="imagens/prato-monograma.webp" width="1050" height="1400" alt="Prato branco com monograma ao centro e friso verde" loading="lazy">
       <span>Monogramas</span></a></li>
   </ul>
